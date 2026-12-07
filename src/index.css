@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-primary-100: #F5F8FF;
+  --color-primary-200: #EBF4FF;
+  --color-primary-300: #C3D9FF;
+  --color-primary-400: #9BBFFF;
+  --color-primary-500: #0286FF;
+  --color-primary-600: #0272D9;
+  --color-general-100: #CED1DD;
+  --color-general-200: #858585;
+  --color-general-300: #EEEEEE;
+  --color-general-400: #0CC25F;
+  --color-general-500: #F6F8FA;
+  --color-general-600: #E6F3FF;
+  --color-general-700: #EBEBEB;
+  --color-general-800: #ADADAD;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

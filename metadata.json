@@ -1,0 +1,6 @@
+{
+  "name": "Ryde",
+  "description": "Full-stack ride-hailing web application featuring live Google Maps, Places Autocomplete, Routes API directions, driver selection, and ride history.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
