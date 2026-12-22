@@ -174,7 +174,7 @@ function getOrSeedUserRides(userId: string): RideRecord[] {
   return ridesByUser.get(userId)!;
 }
 
-async function startServer() {
+export async function createApp() {
   const app = express();
   app.use(express.json());
 
@@ -309,28 +309,17 @@ async function startServer() {
     });
   });
 
-  // Static / Vite middleware
-  if (process.env.NODE_ENV !== "production") {
-    const { createServer: createViteServer } = await import("vite");
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: "spa",
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, "dist");
-    if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
-      app.get("*", (_req, res) => {
-        res.sendFile(path.join(distDir, "index.html"));
-      });
-    }
-  }
+  return app;
+}
 
+const app = await createApp();
+
+const entryFile = process.argv[1] ? path.resolve(process.argv[1]) : "";
+if (entryFile === fileURLToPath(import.meta.url)) {
   const PORT = Number(process.env.PORT) || 3000;
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Ryde server running on http://0.0.0.0:${PORT}`);
   });
 }
 
-startServer();
+export default app;
